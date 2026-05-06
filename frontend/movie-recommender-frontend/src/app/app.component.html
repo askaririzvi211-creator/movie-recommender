@@ -1,0 +1,71 @@
+<div class="app-wrapper">
+  <!-- Header -->
+  <header class="header">
+    <div class="logo-title">
+      <img src="logo.png" alt="NextFlick Logo" class="logo" />
+      <span class="title-text">
+        <h4>Next<span style="color: black;">Flick</span></h4>
+      </span>
+    </div>
+  </header>
+
+
+<div class="slogan-marquee">
+  <div class="slogan-track">
+
+    <!-- Original list -->
+    <span class="slogan" *ngFor="let s of slogans">
+      {{ s }}
+    </span>
+
+    <!-- Duplicate list (needed for infinite effect) -->
+    <span class="slogan" *ngFor="let s of slogans">
+      {{ s }}
+    </span>
+
+  </div>
+</div>
+
+  <!-- 3 Column Layout -->
+ <div class="layout-row">
+
+  <!-- LEFT SLIDER -->
+  <div class="side-slider">
+    <div class="slider-container">
+      <div class="slides" [style.transform]="'translateX(-' + leftIndex * 100 + '%)'">
+        <div class="slide" *ngFor="let img of leftImages">
+          <img [src]="img" />
+        </div>
+      </div>
+    
+    </div>
+  </div>
+
+  <!-- CENTER CONTENT -->
+  <main class="app-container">
+    <router-outlet></router-outlet>
+  </main>
+
+  <!-- RIGHT SLIDER -->
+  <div class="side-slider">
+    <div class="slider-container">
+      <div class="slides" [style.transform]="'translateX(-' + rightIndex * 100 + '%)'">
+        <div class="slide" *ngFor="let img of rightImages">
+          <img [src]="img" />
+        </div>
+      </div>
+     
+    </div>
+  </div>
+
+</div>
+
+
+
+<br>
+  <!-- Footer -->
+  <footer class="footer">
+    
+    © 2025 Askari Rizvi | NextFlick. All rights reserved.
+  </footer>
+</div>

@@ -1,0 +1,112 @@
+.results-container {
+  max-width: 750px;
+  height: 60vh;          /* fixed height for the results box */
+  margin: 0 auto;
+  border-radius: 12px;
+
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;      /* prevent scroll outside the box */
+  padding: 0 20px;
+}
+
+/* Sticky header */
+.results-container .header {
+  font-size: 1.4rem;
+  font-weight: bold;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0;
+  color: var(--primary-color);
+  position: sticky;
+  top: 0;
+  z-index: 5;           /* stay above scrollable content */
+}
+
+/* Scrollable content */
+.results-content {
+  flex: 1;               /* take remaining space */
+  overflow-y: auto;      /* vertical scroll if content exceeds */
+  padding-right: 10px;   /* leave space for scrollbar */
+}
+
+/* Optional: custom scrollbar */
+.results-content::-webkit-scrollbar {
+  width: 8px;
+}
+
+.results-content::-webkit-scrollbar-thumb {
+  background-color: #e50914;  /* Netflix red */
+  border-radius: 4px;
+}
+
+.results-content::-webkit-scrollbar-track {
+  background-color: #cfcfcf;
+}
+
+/* Movie cards */
+.movie-card {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--card-bg);
+  padding: 12px 16px;
+  margin-bottom: 12px;
+  border-radius: var(--border-radius);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  width: 100%;
+}
+
+.movie-info {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.movie-title {
+  font-weight: bold;
+  font-size: 1.1rem;
+  margin-bottom: 6px;
+  word-wrap: break-word;
+}
+
+.meta {
+  font-size: 0.85rem;
+  color: var(--muted-color);
+  margin-top: 4px;
+}
+
+.similarity-bar {
+  width: 100%;
+  height: 8px;
+  background-color: #ddd;
+  border-radius: var(--border-radius);
+  overflow: hidden;
+  margin: 6px 0;
+}
+
+.similarity-bar .filled {
+  height: 100%;
+  background-color: var(--primary-color);
+  width: 0%;
+  transition: width 0.3s ease;
+}
+
+.empty {
+  text-align: center;
+  margin: 20px 0;
+  color: var(--muted-color);
+}
+
+/* Back button */
+.back-btn {
+  background-color: red;
+  color: white;
+  border: none;
+  border-radius: var(--border-radius);
+  padding: 8px 16px;
+  cursor: pointer;
+}
+
+.back-btn:hover {
+background-color: rgb(192, 2, 2);}

@@ -1,0 +1,27 @@
+<div class="home-container">
+  <div class="header"><h2>Next<span style="color: black;">Flick</span> </h2> 
+  <p style="font-size: 16px;">Your Next Movie Suggestion</p> 
+  </div>
+
+  <p>Type a movie name and get recommendations:</p>
+
+  <div class="search-box">
+    <input type="text"
+           placeholder="Type movie name"
+           [(ngModel)]="movie"
+           (input)="onInputChange()"
+           autocomplete="off" />
+    <button class="primary" (click)="search()">Recommend</button>
+  </div>
+
+  <!-- Autocomplete suggestions -->
+  <ul class="suggestions" *ngIf="suggestions.length > 0">
+    <li *ngFor="let s of suggestions" (click)="selectSuggestion(s)">
+      {{ s }}
+    </li>
+  </ul>
+
+  <div class="tip">
+    Tip: Use exact title for best match. Partial matches will try to find a close title.
+  </div>
+</div>

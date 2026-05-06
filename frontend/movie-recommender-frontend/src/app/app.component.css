@@ -1,0 +1,183 @@
+/* App wrapper */
+.app-wrapper {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: #141414; /* Dark background */
+  color: #000000;
+  font-family: 'Arial', sans-serif;
+}
+
+/* Header */
+.header {
+  background-color: #e50914; /* Netflix red */
+  color: white;
+  text-align: center;
+  padding: 20px 0;
+  font-size: 2rem;
+  font-weight: bold;
+}
+
+.header .subtitle {
+  font-size: 1rem;
+  font-weight: normal;
+  margin-top: 4px;
+  color: #fff;
+  opacity: 0.8;
+}
+
+
+.app-container {
+  width: 650px;
+  height: 70vh;
+  margin: 0 auto;
+  background-color: rgb(236, 222, 222);       /* dark container to blend with background */
+  border-radius: 16px;
+  border: 2px solid #e50914;      /* red accent border */
+
+  /* Strong cinematic shadow */
+  box-shadow: 
+    0 12px 30px rgba(165, 13, 13, 0.8),  /* deep shadow for contrast */
+    0 0 35px rgba(255, 0, 13, 0.6),  /* red glow edges */
+    0 6px 20px rgba(255, 0, 0, 0.5);   /* soft secondary shadow */
+
+  overflow: hidden;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+
+
+
+
+/* Footer */
+.footer {
+  background-color: #141414; /* dark footer matching body */
+  color: #e50914;
+  text-align: center;
+  padding: 12px 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  box-shadow: 0 -2px 6px rgba(0,0,0,0.3);
+  border-top:solid 1px #e00202;
+  height: 50px;
+}
+
+
+.header {
+  display: flex;
+  align-items: center;
+  padding: 12px 20px;
+  border-radius: var(--border-radius);
+  margin-bottom: 20px;
+  color: white;
+}
+
+.logo-title {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.logo {
+  width: 35px;
+  height: auto;
+  border-radius: 8px; /* optional: rounded corners */
+}
+
+.title-text {
+  font-size: 1.8rem;
+  font-weight: bold;
+}
+
+/* Layout */
+.layout-row {
+  display: grid;
+  grid-template-columns: 250px 1fr 250px;
+  gap: 20px;
+  padding: 10px;
+}
+
+/* Side slider column */
+.side-slider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Slider Styles (same as before) */
+.slider-container {
+  position: relative;
+  width: 220px;   /* good portrait width */
+  height: 350px;  /* portrait height */
+  overflow: hidden;
+  border-radius: 14px;
+  background: #000;
+}
+
+.slides {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.5s ease;
+}
+
+.slide {
+  min-width: 100%;
+  height: 100%;
+}
+
+.slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Slider Buttons */
+.nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(0,0,0,0.5);
+  color: white;
+  border: none;
+  padding: 10px 14px;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+
+
+/* Marquee */
+.slogan-marquee {
+  width: 100%;
+  overflow: hidden;
+  background: linear-gradient(90deg, #4b0909, #e00202);
+  padding: 5px 0;
+  white-space: nowrap;
+  border-top: 2px solid #330000;
+  border-bottom: 2px solid #330000;
+}
+
+.slogan-track {
+  display: inline-flex;
+  gap: 60px;
+  animation: marquee 18s linear infinite;
+}
+
+.slogan {
+  font-size: 22px;
+  font-weight: 600;
+  color: #ffffff;
+  text-shadow: 0 0 10px #000000;
+  letter-spacing: 1px;
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}

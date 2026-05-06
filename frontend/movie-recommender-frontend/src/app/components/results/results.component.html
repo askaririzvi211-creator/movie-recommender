@@ -1,0 +1,29 @@
+<div class="results-container">
+  <!-- Fixed header -->
+  <div class="header">
+   <P> Recommendations for <br> <span style="color: black;">"{{movie}}"</span></P> 
+    <button class="back-btn" (click)="goBack()">Back</button>
+  </div>
+
+  <!-- Scrollable content -->
+  <div class="results-content">
+    <div *ngIf="loading" class="empty">Loading recommendations…</div>
+    <div *ngIf="error" class="empty">{{ error }}</div>
+
+    <div *ngIf="!loading && !error">
+      <div *ngIf="recommendations.length === 0" class="empty">
+        No recommendations found.
+      </div>
+
+      <div *ngFor="let r of recommendations" class="movie-card">
+        <div class="movie-info">
+          <div class="movie-title">{{ r.title }}</div>
+          <div class="similarity-bar">
+            <div class="filled" [style.width.%]="r.score * 100"></div>
+          </div>
+<div class="meta"><p>Match: <span style="color: green; font-weight: 600;">{{ r.score * 100 | number:'1.0-0' }}%</span></p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
